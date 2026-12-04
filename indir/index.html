@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memur Mevzuat Rehberi · İndir</title>
+<meta name="description" content="Memur Mevzuat Rehberi'ni Google Play'den ücretsiz indir.">
+<meta property="og:title" content="Memur Mevzuat Rehberi"><meta property="og:description" content="Nöbet, zam, izin, dilekçe ve mevzuat tek uygulamada. Ücretsiz.">
+<meta property="og:image" content="https://crmedya19-source.github.io/indir/simge.png">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#1d4f91,#0f2c55);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.c{padding:32px 24px;max-width:420px}
+img{width:112px;height:112px;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+h1{font-size:26px;margin:18px 0 6px}p{color:#cfe0f7;line-height:1.5;margin:6px 0}
+a.b{display:block;margin:22px auto 10px;background:#ffd166;color:#10294d;font-weight:800;font-size:18px;text-decoration:none;padding:16px 20px;border-radius:40px;max-width:300px}
+a.s{color:#cfe0f7;font-size:14px}small{display:block;margin-top:26px;color:#9fb8da;font-size:12px}
+</style></head><body><div class="c">
+<img src="simge.png" alt="Memur Mevzuat Rehberi simgesi">
+<h1>Memur Mevzuat Rehberi</h1>
+<p>Nöbet, zam, izin, dilekçe ve mevzuat tek uygulamada. Ücretsiz.</p>
+<a class="b" id="go" href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber">Google Play'den indir</a>
+<a class="s" href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber" target="_blank" rel="noopener">Açılmazsa buraya dokun</a>
+<p id="ios" style="display:none;margin-top:18px">Şu an yalnızca Android sürümü var. iPhone sürümü yakında.</p>
+<small>Bağımsız bilgi uygulamasıdır; resmî kurum uygulaması değildir.</small>
+</div>
+<script>
+(function(){
+ var web="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber";
+ var ua=navigator.userAgent||"";
+ if(/iPhone|iPad|iPod/i.test(ua)){document.getElementById("ios").style.display="block";return;}
+ if(/Android/i.test(ua)){
+  var intent="intent://details?id=com.memurmevzuat.rehber#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="+encodeURIComponent(web)+";end";
+  document.getElementById("go").href=intent;
+  setTimeout(function(){window.location.href=intent;},300);
+ }
+})();
+</script>
+</body></html>
