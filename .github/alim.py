@@ -107,7 +107,7 @@ def sayfa(title, desc, path, body, noindex=False):
 <link rel="icon" href="/indir/simge.png">
 <style>{CSS}</style></head><body>
 <header><div class="w"><a href="/"><img src="/indir/simge.png" alt=""></a><a href="/">Memur Mevzuat</a>
-<nav><a href="/alim/">Alımlar</a><a href="/indir/">Uygulama</a></nav></div></header>
+<nav><a href="/alim/">Alımlar</a><a href="https://t.me/MemurRehberi" rel="noopener">Telegram</a><a href="/indir/">Uygulama</a></nav></div></header>
 <main class="w">{body}</main>
 <footer class="w">Bu site resmî bir kurum sitesi değildir; hiçbir kamu kurumuyla bağlantısı yoktur. İlan bilgileri <a href="https://www.ilan.gov.tr" rel="nofollow noopener">ilan.gov.tr</a> (Basın İlan Kurumu) kaynaklıdır ve otomatik derlenir; başvurmadan önce ilanın aslını mutlaka okuyun.<br>
 Son güncelleme: {NOW.strftime('%d.%m.%Y %H:%M')} · <a href="/">CRM</a> · <a href="{SITE}/memur-rehberi-web/gizlilik.html">Gizlilik</a></footer>
@@ -181,6 +181,7 @@ def detay(it, hepsi):
 <a class="btn b2" href="{esc(it['u'])}" rel="nofollow noopener" target="_blank">İlanın aslını ilan.gov.tr'de oku</a></div>
 <div class="card cta"><b>Son günü kaçırma</b><p>Memur Mevzuat Rehberi uygulamasında tüm kamu alımlarını gör, son gün yaklaşınca bildirim al. Ücretsiz.</p>
 <a class="btn b1" href="/indir/">Uygulamayı indir</a></div>
+<div class="card"><b>Yeni alımlar anında Telegram'da</b><p style="margin:4px 0 0;color:#5b6b83">Her yeni kamu alımı çıktığı gün @MemurRehberi kanalında. Ücretsiz katıl, arkadaşına gönder.</p><a class="btn b2" href="https://t.me/MemurRehberi" rel="noopener">Telegram kanalına katıl</a></div>
 <h2>Başvurmadan önce</h2><div class="card"><ul>{''.join(f'<li>{esc(n)}</li>' for n in nasil)}</ul></div>"""
     if ayni_il:
         body += f'<h2><a href="{il_url(il)}">{esc(il)}</a> ilindeki diğer alımlar</h2>' + "".join(satir(x) for x in ayni_il)
@@ -210,7 +211,8 @@ def liste_sayfasi(path, h1, intro, items, title, desc, filtre=True, ek=""):
     lst = "".join(satir(i) for i in items) or '<p class="bos">Şu an bu bölümde başvurusu açık ilan yok.</p>'
     body = f'<h1>{esc(h1)}</h1><p>{intro}</p>{f}<div id="ls">{lst}</div>{ek}'
     body += ('<div class="card cta"><b>Yeni alım çıkınca haberin olsun</b><p>Memur Mevzuat Rehberi: alım ilanları, son gün hatırlatması, '
-             'maaş, zam, nöbet ve izin hesaplama tek uygulamada. Ücretsiz.</p><a class="btn b1" href="/indir/">Uygulamayı indir</a></div>')
+             'maaş, zam, nöbet ve izin hesaplama tek uygulamada. Ücretsiz.</p><a class="btn b1" href="/indir/">Uygulamayı indir</a>'
+             '<a class="btn" style="background:#fff;color:#1d4f91" href="https://t.me/MemurRehberi" rel="noopener">Telegram kanalına katıl</a></div>')
     return sayfa(title, desc, path, body)
 
 
