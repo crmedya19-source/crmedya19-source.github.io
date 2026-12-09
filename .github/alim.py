@@ -126,7 +126,7 @@ def rozet(it):
 
 def satir(it):
     alt = " · ".join(x for x in [il_ad(it.get("il")), ("Son gün " + tarih(it["sb"])) if it.get("sb") else ""] if x)
-    return (f'<a class="li" href="{url_of(it)}" data-il="{esc(il_ad(it.get("il")))}" data-q="{esc(tr_lower(it["t"] + " " + it.get("k", "")))}">'
+    return (f'<a class="li" href="{url_of(it)}" data-il="{esc(il_ad(it.get("il")))}" data-q="{esc(tr_lower(" ".join([it["t"], it.get("k", ""), il_ad(it.get("il"))])))}">'
             f'<b>{esc(it["t"])}</b><small>{esc(alt)}</small><br>{rozet(it)}</a>')
 
 
@@ -205,7 +205,7 @@ def liste_sayfasi(path, h1, intro, items, title, desc, filtre=True, ek=""):
              '<script>(function(){var q=document.getElementById("q"),s=document.getElementById("il"),n=document.getElementById("say");'
              'function lw(x){return x.replace(/I/g,"ı").replace(/İ/g,"i").toLowerCase();}'
              'function f(){var v=lw(q.value.trim()),il=s.value,c=0;document.querySelectorAll("#ls .li").forEach(function(e){'
-             'var ok=(!v||e.getAttribute("data-q").indexOf(v)>=0)&&(!il||e.getAttribute("data-il")==il);e.style.display=ok?"":"none";if(ok)c++;});'
+             'var dq=e.getAttribute("data-q");var ok=v.split(/\\s+/).every(function(w){return !w||dq.indexOf(w)>=0||(w.length>4&&dq.indexOf(w.slice(0,-2))>=0);})&&(!il||e.getAttribute("data-il")==il);e.style.display=ok?"":"none";if(ok)c++;});'
              'n.textContent=(v||il)?c+" ilan":"";}q.oninput=f;s.onchange=f;})();</script>')
     lst = "".join(satir(i) for i in items) or '<p class="bos">Şu an bu bölümde başvurusu açık ilan yok.</p>'
     body = f'<h1>{esc(h1)}</h1><p>{intro}</p>{f}<div id="ls">{lst}</div>{ek}'
