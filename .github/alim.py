@@ -107,7 +107,7 @@ def sayfa(title, desc, path, body, noindex=False):
 <link rel="icon" href="/indir/simge.png">
 <style>{CSS}</style></head><body>
 <header><div class="w"><a href="/"><img src="/indir/simge.png" alt=""></a><a href="/">Memur Mevzuat</a>
-<nav><a href="/alim/">Alımlar</a><a href="https://t.me/MemurRehberi" rel="noopener">Telegram</a><a href="/indir/">Uygulama</a></nav></div></header>
+<nav><a href="/alim/">Alımlar</a><a href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber&amp;referrer=utm_source%3Dweb%26utm_medium%3Dalim" rel="noopener">Uygulamayı indir</a></nav></div></header>
 <main class="w">{body}</main>
 <footer class="w">Bu site resmî bir kurum sitesi değildir; hiçbir kamu kurumuyla bağlantısı yoktur. İlan bilgileri <a href="https://www.ilan.gov.tr" rel="nofollow noopener">ilan.gov.tr</a> (Basın İlan Kurumu) kaynaklıdır ve otomatik derlenir; başvurmadan önce ilanın aslını mutlaka okuyun.<br>
 Son güncelleme: {NOW.strftime('%d.%m.%Y %H:%M')} · <a href="/">CRM</a> · <a href="{SITE}/memur-rehberi-web/gizlilik.html">Gizlilik</a></footer>
@@ -179,9 +179,8 @@ def detay(it, hepsi):
 {uyari}
 <div class="card"><dl>{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in dl)}</dl>
 <a class="btn b2" href="{esc(it['u'])}" rel="nofollow noopener" target="_blank">İlanın aslını ilan.gov.tr'de oku</a></div>
-<div class="card cta"><b>Son günü kaçırma</b><p>Memur Mevzuat Rehberi uygulamasında tüm kamu alımlarını gör, son gün yaklaşınca bildirim al. Ücretsiz.</p>
-<a class="btn b1" href="/indir/">Uygulamayı indir</a></div>
-<div class="card"><b>Yeni alımlar anında Telegram'da</b><p style="margin:4px 0 0;color:#5b6b83">Her yeni kamu alımı çıktığı gün @MemurRehberi kanalında. Ücretsiz katıl, arkadaşına gönder.</p><a class="btn b2" href="https://t.me/MemurRehberi" rel="noopener">Telegram kanalına katıl</a></div>
+<div class="card cta"><b>📲 Yeni alımları kaçırma</b><p>Memur Mevzuat uygulamasında tüm kamu alım ilanları, son başvuru tarihleri ve ilanı arkadaşına gönderme tek yerde. Maaş, zam, izin ve nöbet hesaplama da içinde. Ücretsiz.</p>
+<a class="btn b1" href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber&amp;referrer=utm_source%3Dweb%26utm_medium%3Dalim" rel="noopener">Uygulamayı Google Play'den indir</a></div>
 <h2>Başvurmadan önce</h2><div class="card"><ul>{''.join(f'<li>{esc(n)}</li>' for n in nasil)}</ul></div>"""
     if ayni_il:
         body += f'<h2><a href="{il_url(il)}">{esc(il)}</a> ilindeki diğer alımlar</h2>' + "".join(satir(x) for x in ayni_il)
@@ -210,9 +209,8 @@ def liste_sayfasi(path, h1, intro, items, title, desc, filtre=True, ek=""):
              'n.textContent=(v||il)?c+" ilan":"";}q.oninput=f;s.onchange=f;})();</script>')
     lst = "".join(satir(i) for i in items) or '<p class="bos">Şu an bu bölümde başvurusu açık ilan yok.</p>'
     body = f'<h1>{esc(h1)}</h1><p>{intro}</p>{f}<div id="ls">{lst}</div>{ek}'
-    body += ('<div class="card cta"><b>Yeni alım çıkınca haberin olsun</b><p>Memur Mevzuat Rehberi: alım ilanları, son gün hatırlatması, '
-             'maaş, zam, nöbet ve izin hesaplama tek uygulamada. Ücretsiz.</p><a class="btn b1" href="/indir/">Uygulamayı indir</a>'
-             '<a class="btn" style="background:#fff;color:#1d4f91" href="https://t.me/MemurRehberi" rel="noopener">Telegram kanalına katıl</a></div>')
+    body += ('<div class="card cta"><b>📲 Yeni alımları kaçırma</b><p>Memur Mevzuat: kamu alım ilanları ve son başvuru tarihleri, '
+             'maaş, zam, nöbet ve izin hesaplama tek uygulamada. Ücretsiz.</p><a class="btn b1" href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber&amp;referrer=utm_source%3Dweb%26utm_medium%3Dalim" rel="noopener">Uygulamayı Google Play\'den indir</a></div>')
     return sayfa(title, desc, path, body)
 
 
@@ -276,12 +274,27 @@ def main():
             il_url(il), f"{il} Kamu Personel Alımları", f"{il} ilinde başvurusu açık <b>{len(lst)}</b> kamu ve akademik personel ilanı.",
             sirala(lst), f"{il} Kamu Personel Alımları {ay}",
             f"{il} ilindeki güncel kamu personeli ve akademik personel alım ilanları, son başvuru tarihleri.", filtre=False))
+    # artık açık ilanı kalmayan illerin eski sayfaları: "açık ilan yok" olarak güncelle (URL kalsın)
+    il_dir = os.path.join(ROOT, "alim", "il")
+    aktif_slug = {slug(i) for i in il_say}
+    if os.path.isdir(il_dir):
+        for sl in os.listdir(il_dir):
+            if sl in aktif_slug or not os.path.isfile(os.path.join(il_dir, sl, "index.html")):
+                continue
+            eski = open(os.path.join(il_dir, sl, "index.html"), encoding="utf-8").read()
+            m = re.search(r"<h1>(.*?) Kamu Personel Alımları</h1>", eski)
+            il = html.unescape(m.group(1)) if m else sl.capitalize()
+            degisen += yaz(f"/alim/il/{sl}/", liste_sayfasi(
+                f"/alim/il/{sl}/", f"{il} Kamu Personel Alımları",
+                f"{il} ilinde şu an başvurusu açık kamu ilanı yok. Tüm illerdeki açık ilanlar için <a href=\"/alim/\">kamu alım ilanları</a> sayfasına bak.",
+                [], f"{il} Kamu Personel Alımları {ay}",
+                f"{il} ilindeki kamu personeli alım ilanları ve son başvuru tarihleri.", filtre=False))
     yakin = [i for i in kamu if i.get("sb")][:8]
     ilet = os.environ.get("ILETISIM", "").strip()
     ilet_html = f'<br>İletişim: <a href="mailto:{esc(ilet)}">{esc(ilet)}</a>' if ilet else ""
     ana = f"""<div class="card cta" style="text-align:center"><img src="/indir/simge.png" alt="" style="width:84px;height:84px;border-radius:20px">
 <h1 style="color:#fff;margin:10px 0 4px">Memur Mevzuat Rehberi</h1><p>Kamu alım ilanları, nöbet ücreti, zam, maaş ve izin hesaplama, dilekçe örnekleri. Ücretsiz Android uygulaması.</p>
-<a class="btn b1" href="/indir/">Google Play'den indir</a></div>
+<a class="btn b1" href="https://play.google.com/store/apps/details?id=com.memurmevzuat.rehber&amp;referrer=utm_source%3Dweb%26utm_medium%3Dana" rel="noopener">Google Play'den indir</a></div>
 <h2>Son günü yaklaşan kamu alımları</h2>{''.join(satir(i) for i in yakin) or '<p class="bos">Şu an listelenecek ilan yok.</p>'}
 <a class="btn b2" href="/alim/">Tüm kamu alım ilanları ({len(kamu)}) ›</a>
 <h2>İllere göre alımlar</h2><p>{' · '.join(f'<a href="{il_url(i)}">{esc(i)}</a>' for i in sorted(il_say, key=lambda x: (-len(il_say[x]), x))[:20])}</p>
